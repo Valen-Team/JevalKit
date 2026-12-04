@@ -4,7 +4,7 @@
 
 [项目概览](../README_zh-CN.md) · [使用指南](quickstart_zh-CN.md) · [评分协议](benchmarks_zh-CN.md)
 
-当前注册了 25 个模型家族，另有 Uniform 和通用 LLM 基线；同一家族的尺寸变体不重复计数。
+当前注册了 26 个模型家族，另有 Uniform 和通用 LLM 基线；同一家族的尺寸变体不重复计数。
 原生适配器调用作者发布的实现，HTTP 适配器连接作者服务或托管 API。
 注册只表示接入了接口，实际权重评测情况需查看排行榜及对应 manifest。
 
@@ -34,6 +34,7 @@
 | Visual-Jev | Visual-Jev | 原生接口 | 作者的 vdm 包； `--option source=<checkout>/code` `--option base_model=<Qwen3-VL weights>` | [源码](https://github.com/guanxuyu-sv/Visual-Jev) |
 | Amos-1-Large | Amos | 原生接口 | Python 3.12+; transformers 5.17; 作者的 serve/pyproject.toml | [源码](https://huggingface.co/mukaddamzaid/amos-1-large) |
 | vLLM-SR-d3-turbo | vLLM-SR-d3 | 原生接口 | Python 3.12+; transformers 5.17; 作者的 requirements.txt | [源码](https://huggingface.co/vllm-sr/d3-turbo) |
+| VisionJEV-v0.2-9B | VisionJEV | 原生接口 | Python 3.12+; 作者的 requirements.txt; jevalkit[decision-index] | [源码](https://huggingface.co/taoszhang/VisionJEV-v0.2-9B) |
 | WeMM-JEV | WeMM-JEV | 原生接口 | Python 3.12+; transformers 5.17; 作者的 requirements.txt | [源码](https://huggingface.co/Rover00/WeMM-JEV) |
 | Xing-VL2.0-Decision | Xing-VL | 原生接口 | Python 3.12+; transformers 5.17; 作者的 requirements.txt | [源码](https://huggingface.co/RBDash-Team/Xing-VL2.0-Decision) |
 | Jev | Jev | HTTP | Jev API 访问权限及 JEV_ENDPOINT (完整 /v1/systemone 地址) | [源码](https://typesafe.ai) |
@@ -117,6 +118,29 @@ StartLux v1.1 Instant 使用作者的 `startlux-decide serve` 服务，通过 `S
 自定义服务名称需设置 `--option expected_response_model=NAME`。请求固定使用
 `think_mode=never`、`allow_none=false`、`none_check=true`，并写入运行记录。
 权重和作者源码指纹可通过现有的[托管服务示例](../examples/served-model.json)保存。
+
+## VisionJEV-v0.2-9B
+
+`VisionJEVModel` 复用 `D3Model` 和 checkpoint 自带的 `d3_engine.py`，不改变推理与答案转换逻辑。
+注册版本固定为 `6facb3988b98d2d04ad5d3bf675f57f8c0927933`，并启用完整 manifest 校验。
+请在独立 CUDA Python 3.12 环境中安装该固定版本的 `requirements.txt`，以及
+`jevalkit[decision-index]`（引擎依赖 Decision Index）。文本与图像支持 Choice、Noul、
+Score（2–10 级）；视频仍明确记为 unsupported。
+CUDA 12.8 驱动环境可使用 `torch==2.10.0` 和 `torchvision==0.25.0`
+替代发布依赖中的 CUDA 13 组合，保留 `transformers==5.16.1`。
+
+运行合成文本与图像接口 smoke test（不产生基准成绩）：
+
+```bash
+python examples/visionjev_smoke.py --root /path/to/jeval-data --output /path/to/smoke.json
+```
+
+脚本生成两张简单图像，检查三类问题、完整候选概率和输入不被修改，并运行标准文本接口检查。
+如已下载同一固定版本，可传 `--model-path /path/to/pinned/checkpoint`。
+该 smoke test 不代表已完成榜单评测。[2026-12-04 测试记录](visionjev-smoke.json)包含
+单张 A800 上通过的 4 个用例（10 个类型化答案），环境为 Python 3.12、
+PyTorch 2.10 / CUDA 12.8、Transformers 5.16.1。同一独立环境的完整测试为
+229 项通过，1 项因缺少可选 PyArrow 而跳过。
 
 <a id="tested-runtimes"></a>
 

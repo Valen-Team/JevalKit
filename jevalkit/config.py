@@ -288,6 +288,15 @@ register(
     requirements="Python 3.12+; transformers 5.17; author requirements.txt",
 )
 register(
+    "VisionJEV-v0.2-9B",
+    "VisionJEV",
+    "jevalkit.models.visionjev:VisionJEVModel",
+    "taoszhang/VisionJEV-v0.2-9B",
+    "https://huggingface.co/taoszhang/VisionJEV-v0.2-9B",
+    options={"revision": "6facb3988b98d2d04ad5d3bf675f57f8c0927933", "verify": "full"},
+    requirements="Python 3.12+; author requirements.txt; jevalkit[decision-index]",
+)
+register(
     "WeMM-JEV",
     "WeMM-JEV",
     "jevalkit.models.wemm_jev:WeMMJevModel",

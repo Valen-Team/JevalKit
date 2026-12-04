@@ -4,7 +4,7 @@
 
 [Project overview](../README.md) · [Running evaluations](quickstart.md) · [Scoring protocols](benchmarks.md)
 
-Twenty-five families are registered, plus the Uniform and general LLM baselines; size variants do not increase that count.
+Twenty-six families are registered, plus the Uniform and general LLM baselines; size variants do not increase that count.
 Native adapters invoke the author release. HTTP adapters require the author server or hosted API.
 Registration is not evidence of a successful weight-level evaluation: consult the leaderboard and its manifests.
 
@@ -34,6 +34,7 @@ Registration is not evidence of a successful weight-level evaluation: consult th
 | Visual-Jev | Visual-Jev | native | author vdm package; `--option source=<checkout>/code` `--option base_model=<Qwen3-VL weights>` | [source](https://github.com/guanxuyu-sv/Visual-Jev) |
 | Amos-1-Large | Amos | native | Python 3.12+; transformers 5.17; author serve/pyproject.toml | [source](https://huggingface.co/mukaddamzaid/amos-1-large) |
 | vLLM-SR-d3-turbo | vLLM-SR-d3 | native | Python 3.12+; transformers 5.17; author requirements.txt | [source](https://huggingface.co/vllm-sr/d3-turbo) |
+| VisionJEV-v0.2-9B | VisionJEV | native | Python 3.12+; author requirements.txt; jevalkit[decision-index] | [source](https://huggingface.co/taoszhang/VisionJEV-v0.2-9B) |
 | WeMM-JEV | WeMM-JEV | native | Python 3.12+; transformers 5.17; author requirements.txt | [source](https://huggingface.co/Rover00/WeMM-JEV) |
 | Xing-VL2.0-Decision | Xing-VL | native | Python 3.12+; transformers 5.17; author requirements.txt | [source](https://huggingface.co/RBDash-Team/Xing-VL2.0-Decision) |
 | Jev | Jev | http | Jev API access and JEV_ENDPOINT (full /v1/systemone URL) | [source](https://typesafe.ai) |
@@ -135,6 +136,32 @@ StartLux v1.1 Instant uses the author’s `startlux-decide serve` with `STARTLUX
 the selected checkpoint; a custom service name requires `--option expected_response_model=NAME`.
 Requests fix `think_mode=never`, `allow_none=false` and `none_check=true`, recorded in the manifest.
 Use the [managed-service example](../examples/served-model.json) to record weights and author source.
+
+## VisionJEV-v0.2-9B
+
+`VisionJEVModel` reuses `D3Model` and the checkpoint's own `d3_engine.py` without
+changing inference or answer conversion. The registered revision is
+`6facb3988b98d2d04ad5d3bf675f57f8c0927933`, with full manifest verification enabled.
+Install the pinned checkpoint's `requirements.txt` in a separate CUDA Python 3.12
+environment, plus `jevalkit[decision-index]` for the engine's Decision Index imports.
+Text and images support Choice, Noul and Score (2–10 levels); video remains unsupported.
+For a CUDA 12.8 driver environment, install `torch==2.10.0` and `torchvision==0.25.0`
+in place of the release's CUDA 13 pair, while keeping `transformers==5.16.1`.
+
+Run a synthetic text/image interface smoke test (no benchmark scores):
+
+```bash
+python examples/visionjev_smoke.py --root /path/to/jeval-data --output /path/to/smoke.json
+```
+
+The script creates two simple images and checks all three question types, complete
+candidate probabilities and input preservation. It also runs the standard text
+conformance cases. Use `--model-path /path/to/pinned/checkpoint` for an already
+downloaded copy of the same revision. This smoke test does not constitute a
+leaderboard evaluation. The [2026-12-04 smoke report](visionjev-smoke.json) records
+four passing cases (10 typed answers) on one A800 with Python 3.12, PyTorch 2.10 /
+CUDA 12.8 and Transformers 5.16.1. The same independent environment passed 229
+unit tests, with one optional PyArrow test skipped.
 
 ## Tested runtimes
 

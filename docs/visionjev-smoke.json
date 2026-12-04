@@ -1,0 +1,136 @@
+{
+  "schema_version": "visionjev-interface-smoke-v1",
+  "tested_on": "2026-12-04",
+  "policy": "Synthetic interface checks only; no gold labels, accuracy, or leaderboard score. This is not a full benchmark evaluation.",
+  "model": "taoszhang/VisionJEV-v0.2-9B",
+  "revision": "6facb3988b98d2d04ad5d3bf675f57f8c0927933",
+  "model_manifest_sha256": "2dee944c3a90d1a2fd1c11c6545485a2330a2e6f68365798e9897b2b46f9f9fd",
+  "verification": "full",
+  "environment": {
+    "python": "3.12.16",
+    "hardware": "NVIDIA A800-SXM4-80GB",
+    "cuda": "12.8",
+    "versions": {
+      "torch": "2.10.0",
+      "transformers": "5.16.1",
+      "torchvision": "0.25.0",
+      "Pillow": "11.3.0",
+      "safetensors": "0.8.0",
+      "accelerate": "1.15.0",
+      "huggingface-hub": "1.33.0",
+      "flash-linear-attention": "0.5.1",
+      "triton": "3.6.0"
+    }
+  },
+  "cases": [
+    {
+      "id": "text",
+      "status": "passed",
+      "response": {
+        "answers": {
+          "color": {
+            "type": "choice",
+            "probabilities": {
+              "red": 0.9999953774139293,
+              "blue": 0.000004622586070651403
+            },
+            "choice": "red"
+          },
+          "has_red": {
+            "type": "noul",
+            "noul": 0.9999768540569605
+          },
+          "colors": {
+            "type": "score",
+            "probabilities": {
+              "0": 0.000004286582034678524,
+              "1": 0.000011135856271601966,
+              "2": 0.9999845775616937
+            },
+            "score": 1.999980290979659
+          }
+        }
+      }
+    },
+    {
+      "id": "images",
+      "status": "passed",
+      "response": {
+        "answers": {
+          "color": {
+            "type": "choice",
+            "probabilities": {
+              "red": 0.9999944577033216,
+              "blue": 0.00000554229667839311
+            },
+            "choice": "red"
+          },
+          "has_red": {
+            "type": "noul",
+            "noul": 0.9996777497378985
+          },
+          "colors": {
+            "type": "score",
+            "probabilities": {
+              "0": 0.00010315644803570187,
+              "1": 0.004598450141915886,
+              "2": 0.9952983934100484
+            },
+            "score": 1.9951952369620127
+          }
+        }
+      }
+    },
+    {
+      "id": "typed-questions",
+      "status": "passed",
+      "response": {
+        "answers": {
+          "route": {
+            "type": "choice",
+            "probabilities": {
+              "billing": 0.9999989168012574,
+              "technical": 0.0000010831987426306715
+            },
+            "choice": "billing"
+          },
+          "condition": {
+            "type": "noul",
+            "noul": 0.9994140899486184
+          },
+          "priority": {
+            "type": "score",
+            "probabilities": {
+              "0": 0.5148585804015685,
+              "1": 0.48408297514869536,
+              "2": 0.0010584444497361415
+            },
+            "score": 0.4861998640481676
+          }
+        }
+      }
+    },
+    {
+      "id": "json-and-null-descriptions",
+      "status": "passed",
+      "response": {
+        "answers": {
+          "match": {
+            "type": "choice",
+            "probabilities": {
+              "red": 0.9996784929534042,
+              "structured": 0.00032150704659582985
+            },
+            "choice": "red"
+          }
+        }
+      }
+    }
+  ],
+  "tests": {
+    "passed": 229,
+    "skipped": 1,
+    "skip_reason": "Optional pyarrow.parquet is not installed."
+  },
+  "passed": true
+}
