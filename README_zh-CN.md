@@ -13,7 +13,7 @@
   <a href="#supported-models"><img src="https://img.shields.io/badge/Models-25_families-007F6B?style=flat&amp;labelColor=1E232C" alt="25 个模型家族"></a>
   <a href="#supported-benchmarks"><img src="https://img.shields.io/badge/Benchmarks-8_suites-007F6B?style=flat&amp;labelColor=1E232C" alt="8 个 Jev 相关评测基准"></a>
   <a href="https://huggingface.co/spaces/Valen-Team/JevalKit-Leaderboard"><img src="https://img.shields.io/badge/Space-Leaderboard-007F6B?style=flat&amp;logo=huggingface&amp;logoColor=white&amp;labelColor=1E232C" alt="Hugging Face 排行榜"></a>
-  <a href="https://huggingface.co/datasets/Valen-Team/JevalKit_Datasets"><img src="https://img.shields.io/badge/Datasets-10_TSV_views-007F6B?style=flat&amp;logo=huggingface&amp;logoColor=white&amp;labelColor=1E232C" alt="Hugging Face：10 个数据视图"></a>
+  <a href="https://huggingface.co/datasets/Valen-Team/JevalKit_Datasets"><img src="https://img.shields.io/badge/Datasets-12_TSV_views-007F6B?style=flat&amp;logo=huggingface&amp;logoColor=white&amp;labelColor=1E232C" alt="Hugging Face：12 个数据视图"></a>
   <a href="https://huggingface.co/Valen-Team"><img src="https://img.shields.io/badge/Hugging_Face-Valen_Team-007F6B?style=flat&amp;logo=huggingface&amp;logoColor=white&amp;labelColor=1E232C" alt="Hugging Face: Valen Team"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-555555?style=flat&amp;labelColor=1E232C" alt="许可证：Apache 2.0"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10%2B-555555?style=flat&amp;logo=python&amp;logoColor=FFD43B&amp;labelColor=1E232C" alt="Python 3.10+"></a>
@@ -104,7 +104,7 @@ python -m jevalkit leaderboard "$JEVALKIT_DATA_ROOT/results" \
 | 模型家族 | 注册模型 ID | 接口 | 评测状态 |
 |---|---|---|---|
 | [Valen](https://github.com/Valen-Team/Valen) | `Valen-0.8B`, `Valen-2B`, `Valen-4B`, `Valen-Decision-1.5-{0.8B,2B,4B,9B,27B}` | 原生接口 | 已实测 |
-| [Valen API](https://valen-team.github.io/docs/valen/api/) | `Valen-API-0.8B`, `Valen-API-2B`, `Valen-API-4B` | 托管 API | 已在 `delivery_support` 实测 |
+| [Valen API](https://valen-team.github.io/zh-Hans/docs/valen/api/) | `Valen-API-0.8B`, `Valen-API-2B`, `Valen-API-4B` | 托管 API | 已在 `delivery_support` 实测 |
 | [Intern-Decision](https://github.com/InternLM/Intern-Decision) | `Intern-Decision-0.8B`, `Intern-Decision-2B`, `Intern-Decision-4B` | 原生接口 | 已实测 |
 | [Laya](https://github.com/NandhaKishorM/laya) | `Laya` | 原生接口 | 已实测 |
 | [Liquid d1](https://huggingface.co/LiquidAI/d1-3B) | `Liquid-d1-3B` | 原生接口 | 已实测 |
@@ -166,8 +166,8 @@ VisualDecisionBench 的图像和视频视图属于同一个基准。Decision Ind
 ## 评测结果
 
 <!-- jevalkit:results-summary:start -->
-2026-10-27 的结果汇总包含 **214 条有效完整成绩**，保留 **300 份运行记录**，覆盖 **19 个已实测模型家族**。排行榜是单独发布的快照，内容可能不同。
-OpenAI-Decisions 仍待实际评测。[🤗 打开排行榜](https://huggingface.co/spaces/Valen-Team/JevalKit-Leaderboard)。
+2026-11-10 的结果汇总包含 **301 条有效完整成绩**，保留 **369 份运行记录**，覆盖 **23 个已实测模型家族**。排行榜是单独发布的快照，内容可能不同。
+OpenAI-Decisions 与 KnowLine 仍待实际评测。[🤗 打开排行榜](https://huggingface.co/spaces/Valen-Team/JevalKit-Leaderboard)。
 <!-- jevalkit:results-summary:end -->
 
 <a id="documentation"></a>
