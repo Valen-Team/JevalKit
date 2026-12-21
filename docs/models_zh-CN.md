@@ -130,19 +130,6 @@ Score（2–10 级）；视频仍明确记为 unsupported。
 CUDA 12.8 驱动环境可使用 `torch==2.10.0` 和 `torchvision==0.25.0`
 替代发布依赖中的 CUDA 13 组合，保留 `transformers==5.16.1`。
 
-运行合成文本与图像接口 smoke test（不产生基准成绩）：
-
-```bash
-python examples/visionjev_smoke.py --root /path/to/jeval-data --output /path/to/smoke.json
-```
-
-脚本生成两张简单图像，检查三类问题、完整候选概率和输入不被修改，并运行标准文本接口检查。
-如已下载同一固定版本，可传 `--model-path /path/to/pinned/checkpoint`。
-该 smoke test 不代表已完成榜单评测。[2026-12-04 测试记录](visionjev-smoke.json)包含
-单张 A800 上通过的 4 个用例（10 个类型化答案），环境为 Python 3.12、
-PyTorch 2.10 / CUDA 12.8、Transformers 5.16.1。同一独立环境的完整测试为
-229 项通过，1 项因缺少可选 PyArrow 而跳过。
-
 <a id="tested-runtimes"></a>
 
 ## 已验证的运行环境

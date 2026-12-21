@@ -149,21 +149,6 @@ Text and images support Choice, Noul and Score (2–10 levels); video remains un
 For a CUDA 12.8 driver environment, install `torch==2.10.0` and `torchvision==0.25.0`
 in place of the release's CUDA 13 pair, while keeping `transformers==5.16.1`.
 
-Run a synthetic text/image interface smoke test (no benchmark scores):
-
-```bash
-python examples/visionjev_smoke.py --root /path/to/jeval-data --output /path/to/smoke.json
-```
-
-The script creates two simple images and checks all three question types, complete
-candidate probabilities and input preservation. It also runs the standard text
-conformance cases. Use `--model-path /path/to/pinned/checkpoint` for an already
-downloaded copy of the same revision. This smoke test does not constitute a
-leaderboard evaluation. The [2026-12-04 smoke report](visionjev-smoke.json) records
-four passing cases (10 typed answers) on one A800 with Python 3.12, PyTorch 2.10 /
-CUDA 12.8 and Transformers 5.16.1. The same independent environment passed 229
-unit tests, with one optional PyArrow test skipped.
-
 ## Tested runtimes
 
 | Runtime | Python | PyTorch / CUDA | Transformers |
