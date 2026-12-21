@@ -113,8 +113,8 @@ unique `--rank` from `0` to `N-1` per worker; matrix rows accept `world_size` an
 
 ```bash
 python -m jevalkit merge /path/to/shard-000 /path/to/shard-001 \
-  --model Pplx-Decider --data DecisionIndex \
-  --output "$JEVALKIT_DATA_ROOT/results/merged/Pplx-Decider/DecisionIndex"
+  --model Pplx-Decider --data DecisionIndex_Text \
+  --output "$JEVALKIT_DATA_ROOT/results/merged/Pplx-Decider/DecisionIndex_Text"
 ```
 
 The merger checks source, runtime, checkpoint hashes and exact request coverage,

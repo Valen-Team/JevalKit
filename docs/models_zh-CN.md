@@ -17,6 +17,7 @@
 | Valen-4B | Valen | 原生接口 | jevalkit[hf] | [源码](https://github.com/Valen-Team/Valen) |
 | Intern-Decision-4B | Intern-Decision | 原生接口 | Python 3.12+; 作者的 requirements.txt | [源码](https://github.com/InternLM/Intern-Decision) |
 | Valen-Decision-1.5-{0.8B,2B,4B,9B,27B} | Valen | 原生接口 | jevalkit[hf] | [源码](https://huggingface.co/Valen-Team) |
+| Valen-API-{0.8B,2B,4B} | Valen | HTTP | 免费 API 无需配置；密钥部署用 `--option endpoint=<keyed /v1/systemone URL>` 和 VALEN_API_KEY | [源码](https://valen-team.github.io/zh-Hans/docs/valen/api/) |
 | Laya | Laya | 原生接口 | laya | [源码](https://github.com/NandhaKishorM/laya) |
 | Liquid-d1-3B | Liquid-d1 | 原生接口 | transformers>=5.14; 作者依赖 | [源码](https://huggingface.co/LiquidAI/d1-3B) |
 | Decision1-Kai | vLLM-Decision1 | 原生接口 | jevalkit[hf] | [源码](https://huggingface.co/vllm-sr/Decision-1.0-Kai-0.6B) |
@@ -67,8 +68,8 @@ Choice 描述缺省时使用候选项 ID。已知的历史输入约定错误保�
 OmniJev 额外的弃答概率保留在 `native_answers` 中。验证完整原生分布后，
 闭集基准使用给定候选项上的条件概率评分；完全弃答的结果记为 refusal。运行元信息记录这一处理方式。
 
-Kev、H2O-Lightning 和 OpenJev 使用作者发布的 Jev 兼容服务协议。
-将 KEV_ENDPOINT、H2O_ENDPOINT 或 OPENJEV_ENDPOINT 设置为完整的 `/v1/systemone` 地址。
+Kev、H2O-Lightning、OpenJev 和 KnowLine 使用作者发布的 Jev 兼容服务协议。
+将 KEV_ENDPOINT、H2O_ENDPOINT、OPENJEV_ENDPOINT 或 KNOWLINE_ENDPOINT 设置为完整的 `/v1/systemone` 地址。
 Jev 使用 JEV_ENDPOINT 和 TYPESAFE_API_KEY，也可通过 `--option token_env=JEV_API_KEY` 指定密钥环境变量。
 当前注册版本为 `jev-1.14.0`，每次响应都会核验实际版本。
 图像通过 TypeSafe 原生 assets 字段及必需的图像请求头传输。
