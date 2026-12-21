@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#supported-models"><img src="https://img.shields.io/badge/Models-25_families-007F6B?style=flat&amp;labelColor=1E232C" alt="25 model families"></a>
+  <a href="#supported-models"><img src="https://img.shields.io/badge/Models-26_families-007F6B?style=flat&amp;labelColor=1E232C" alt="26 model families"></a>
   <a href="#supported-benchmarks"><img src="https://img.shields.io/badge/Benchmarks-8_suites-007F6B?style=flat&amp;labelColor=1E232C" alt="8 Jev-related benchmark suites"></a>
   <a href="https://huggingface.co/spaces/Valen-Team/JevalKit-Leaderboard"><img src="https://img.shields.io/badge/Space-Leaderboard-007F6B?style=flat&amp;logo=huggingface&amp;logoColor=white&amp;labelColor=1E232C" alt="Hugging Face Space: leaderboard"></a>
   <a href="https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge-link?eval=53152"><img src="https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge.svg?eval=53152&amp;live=1" alt="Papers with Code: SOTA on Typed Decisions"></a>
@@ -117,7 +117,7 @@ Size variants, Valen-Decision-1.5 and Clef/Clef-Flash count within their respect
 variant; per-benchmark coverage is shown in the [leaderboard](https://huggingface.co/spaces/Valen-Team/JevalKit-Leaderboard).
 
 <details>
-<summary>View supported models (25 families)</summary>
+<summary>View supported models (26 families)</summary>
 
 | Model family | Registered model IDs | Interface | Evaluation |
 |---|---|---|---|
@@ -139,6 +139,7 @@ variant; per-benchmark coverage is shown in the [leaderboard](https://huggingfac
 | [Visual-Jev](https://github.com/guanxuyu-sv/Visual-Jev) | `Visual-Jev` | Native | Measured |
 | [Amos](https://huggingface.co/mukaddamzaid/amos-1-large) | `Amos-1-Large` | Native | Measured |
 | [vLLM-SR d3](https://huggingface.co/vllm-sr/d3-turbo) | `vLLM-SR-d3-turbo` | Native | Measured |
+| [VisionJEV](https://huggingface.co/taoszhang/VisionJEV-v0.2-9B) | `VisionJEV-v0.2-9B` | Native | Smoke-tested; leaderboard evaluation pending |
 | [WeMM-JEV](https://huggingface.co/Rover00/WeMM-JEV) | `WeMM-JEV` | Native | Measured |
 | [Xing-VL](https://huggingface.co/RBDash-Team/Xing-VL2.0-Decision) | `Xing-VL2.0-Decision` | Native | Measured |
 | [Kev](https://github.com/jaredpalmer/kev) | `Kev` | Author server | Measured |
@@ -239,6 +240,9 @@ Bug reports and contributions are welcome through
     </td>
     <td align="center">
       <a href="https://github.com/yuhangzang"><img src="https://github.com/yuhangzang.png?size=128" width="64" height="64" alt="yuhangzang"><br><sub><b>yuhangzang</b></sub></a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/taoszhang"><img src="https://github.com/taoszhang.png?size=128" width="64" height="64" alt="taoszhang"><br><sub><b>taoszhang</b></sub></a>
     </td>
   </tr>
 </table>

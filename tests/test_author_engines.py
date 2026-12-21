@@ -3,12 +3,13 @@
 No model weights are loaded and no benchmark scores are produced.
 """
 
+import copy
 import sys
 import textwrap
 
 import pytest
 
-from jevalkit.config import MODELS
+from jevalkit.config import MODELS, build_model
 from jevalkit.datasets.decision_index_vision import configure_model_options
 from jevalkit.models._utils import import_author_module
 from jevalkit.schema import Unsupported
@@ -76,6 +77,7 @@ def test_new_models_are_registered_with_their_published_checkpoints():
     expected = {
         "Amos-1-Large": ("Amos", "mukaddamzaid/amos-1-large"),
         "vLLM-SR-d3-turbo": ("vLLM-SR-d3", "vllm-sr/d3-turbo"),
+        "VisionJEV-v0.2-9B": ("VisionJEV", "taoszhang/VisionJEV-v0.2-9B"),
         "WeMM-JEV": ("WeMM-JEV", "Rover00/WeMM-JEV"),
         "Xing-VL2.0-Decision": ("Xing-VL", "RBDash-Team/Xing-VL2.0-Decision"),
         **{f"Valen-Decision-1.5-{s}": ("Valen", f"Valen-Team/Valen-Decision-1.5-{s}")
@@ -86,7 +88,69 @@ def test_new_models_are_registered_with_their_published_checkpoints():
         assert (spec.family, spec.model, spec.transport) == (family, checkpoint, "native")
         assert spec.source_url == "https://huggingface.co/" + checkpoint
     families = {s.family for s in MODELS.values() if s.family not in {"baseline", "LLM"}}
-    assert len(families) == 25
+    assert len(families) == 26
+
+
+@pytest.mark.parametrize("with_images", [False, True], ids=["text", "images"])
+def test_visionjev_uses_pinned_d3_engine_for_all_question_types(tmp_path, monkeypatch, with_images):
+    from jevalkit.models.d3 import D3Model
+
+    revision = "6facb3988b98d2d04ad5d3bf675f57f8c0927933"
+    folder = write(tmp_path / "visionjev", {
+        "d3_engine.py": D3_ENGINE,
+        "d3_runtime.py": "SCORE_LEVELS = (2, 10)\n",
+    })
+    resolved = []
+
+    def resolve(model, requested_revision, root):
+        resolved.append((model, requested_revision, root))
+        return folder
+
+    monkeypatch.setattr("jevalkit.models.base.resolve_model", resolve)
+    monkeypatch.setenv("HF_HOME", str(tmp_path / "hf"))
+    monkeypatch.setenv("HF_MODULES_CACHE", str(tmp_path / "modules"))
+    model = build_model("VisionJEV-v0.2-9B", device="cpu", root=tmp_path)
+    assert isinstance(model, D3Model)
+    assert resolved == [("taoszhang/VisionJEV-v0.2-9B", revision, tmp_path)]
+    assert model.metadata()["revision"] == revision
+    assert model.metadata()["adapter"] == "VisionJEVModel"
+    assert model.engine.options == {"verify": "full"}
+    assert model.modalities == {"text", "image"}
+
+    supplied = request()
+    image_paths = None
+    if with_images:
+        # The fixture engine only records paths; image decoding belongs to the author runtime.
+        image_paths = []
+        for name in ("first.png", "second.png"):
+            path = tmp_path / name
+            path.write_bytes(b"fixture image")
+            image_paths.append(str(path))
+        supplied["state"] = {"messages": [{"role": "user", "content": [
+            {"type": "text", "text": "Inspect both images in order."},
+            {"type": "image_url", "image_url": {"url": "first.png"}},
+            {"type": "image_url", "image_url": {"url": "second.png"}},
+            {"type": "text", "text": "Keep all evidence."},
+        ]}]}
+    original = copy.deepcopy(supplied)
+    try:
+        answers = model.predict(supplied, media_root=tmp_path)["answers"]
+        assert supplied == original
+        assert set(answers) == set(QUESTIONS)
+        assert answers["route"] == {
+            "type": "choice", "choice": "support", "probabilities": {"billing": 0.25, "support": 0.75},
+        }
+        assert answers["urgent"] == {"type": "noul", "noul": 0.8}
+        assert answers["severity"]["type"] == "score"
+        assert answers["severity"]["score"] == pytest.approx(1.3)
+        assert answers["severity"]["probabilities"] == {"0": 0.2, "1": 0.3, "2": 0.5}
+        sent = model.engine.calls[0]
+        assert sent["questions"] == QUESTIONS
+        assert sent["images"] == image_paths
+        expected_state = "Inspect both images in order.\nKeep all evidence." if with_images else supplied["state"]
+        assert sent["state"] == expected_state
+    finally:
+        model.close()
 
 
 def test_valen_decision_15_uses_the_board_image_budget():

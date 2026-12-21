@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#supported-models"><img src="https://img.shields.io/badge/Models-25_families-007F6B?style=flat&amp;labelColor=1E232C" alt="25 个模型家族"></a>
+  <a href="#supported-models"><img src="https://img.shields.io/badge/Models-26_families-007F6B?style=flat&amp;labelColor=1E232C" alt="26 个模型家族"></a>
   <a href="#supported-benchmarks"><img src="https://img.shields.io/badge/Benchmarks-8_suites-007F6B?style=flat&amp;labelColor=1E232C" alt="8 个 Jev 相关评测基准"></a>
   <a href="https://huggingface.co/spaces/Valen-Team/JevalKit-Leaderboard"><img src="https://img.shields.io/badge/Space-Leaderboard-007F6B?style=flat&amp;logo=huggingface&amp;logoColor=white&amp;labelColor=1E232C" alt="Hugging Face 排行榜"></a>
   <a href="https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge-link?eval=53152"><img src="https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge.svg?eval=53152&amp;live=1" alt="Papers with Code: SOTA on Typed Decisions"></a>
@@ -100,7 +100,7 @@ python -m jevalkit leaderboard "$JEVALKIT_DATA_ROOT/results" \
 “已实测”表示该家族至少有一个注册变体完成了真实推理验证；各基准的覆盖情况见[排行榜](https://huggingface.co/spaces/Valen-Team/JevalKit-Leaderboard)。
 
 <details>
-<summary>查看支持的模型（25 个家族）</summary>
+<summary>查看支持的模型（26 个家族）</summary>
 
 | 模型家族 | 注册模型 ID | 接口 | 评测状态 |
 |---|---|---|---|
@@ -122,6 +122,7 @@ python -m jevalkit leaderboard "$JEVALKIT_DATA_ROOT/results" \
 | [Visual-Jev](https://github.com/guanxuyu-sv/Visual-Jev) | `Visual-Jev` | 原生接口 | 已实测 |
 | [Amos](https://huggingface.co/mukaddamzaid/amos-1-large) | `Amos-1-Large` | 原生接口 | 已实测 |
 | [vLLM-SR d3](https://huggingface.co/vllm-sr/d3-turbo) | `vLLM-SR-d3-turbo` | 原生接口 | 已实测 |
+| [VisionJEV](https://huggingface.co/taoszhang/VisionJEV-v0.2-9B) | `VisionJEV-v0.2-9B` | 原生接口 | smoke test 已通过；榜单评测待安排 |
 | [WeMM-JEV](https://huggingface.co/Rover00/WeMM-JEV) | `WeMM-JEV` | 原生接口 | 已实测 |
 | [Xing-VL](https://huggingface.co/RBDash-Team/Xing-VL2.0-Decision) | `Xing-VL2.0-Decision` | 原生接口 | 已实测 |
 | [Kev](https://github.com/jaredpalmer/kev) | `Kev` | 作者服务 | 已实测 |
@@ -215,6 +216,9 @@ JevalKit 已作为评测框架收录在 [Papers with Code · Typed Decisions](ht
     </td>
     <td align="center">
       <a href="https://github.com/yuhangzang"><img src="https://github.com/yuhangzang.png?size=128" width="64" height="64" alt="yuhangzang"><br><sub><b>yuhangzang</b></sub></a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/taoszhang"><img src="https://github.com/taoszhang.png?size=128" width="64" height="64" alt="taoszhang"><br><sub><b>taoszhang</b></sub></a>
     </td>
   </tr>
 </table>
