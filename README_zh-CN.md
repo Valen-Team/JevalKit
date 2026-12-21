@@ -217,6 +217,9 @@ JevalKit 已作为评测框架收录在 [Papers with Code · Typed Decisions](ht
     <td align="center">
       <a href="https://github.com/yuhangzang"><img src="https://github.com/yuhangzang.png?size=128" width="64" height="64" alt="yuhangzang"><br><sub><b>yuhangzang</b></sub></a>
     </td>
+    <td align="center">
+      <a href="https://github.com/taoszhang"><img src="https://github.com/taoszhang.png?size=128" width="64" height="64" alt="taoszhang"><br><sub><b>taoszhang</b></sub></a>
+    </td>
   </tr>
 </table>
 
