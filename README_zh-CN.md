@@ -14,7 +14,7 @@
   <a href="#supported-benchmarks"><img src="https://img.shields.io/badge/Benchmarks-8_suites-007F6B?style=flat&amp;labelColor=1E232C" alt="8 个 Jev 相关评测基准"></a>
   <a href="https://huggingface.co/spaces/Valen-Team/JevalKit-Leaderboard"><img src="https://img.shields.io/badge/Space-Leaderboard-007F6B?style=flat&amp;logo=huggingface&amp;logoColor=white&amp;labelColor=1E232C" alt="Hugging Face 排行榜"></a>
   <a href="https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge-link?eval=53152"><img src="https://paperswithcode.co/api/v1/papers/2612.19976/leaderboard-badge.svg?eval=53152&amp;live=1" alt="Papers with Code: SOTA on Typed Decisions"></a>
-  <a href="https://huggingface.co/datasets/Valen-Team/JevalKit_Datasets"><img src="https://img.shields.io/badge/Datasets-12_TSV_views-007F6B?style=flat&amp;logo=huggingface&amp;logoColor=white&amp;labelColor=1E232C" alt="Hugging Face：12 个数据视图"></a>
+  <a href="https://huggingface.co/datasets/Valen-Team/JevalKit_Datasets"><img src="https://img.shields.io/badge/Datasets-10_TSV_downloads-007F6B?style=flat&amp;logo=huggingface&amp;logoColor=white&amp;labelColor=1E232C" alt="Hugging Face：10 个可下载的 TSV"></a>
   <a href="https://huggingface.co/Valen-Team"><img src="https://img.shields.io/badge/Hugging_Face-Valen_Team-007F6B?style=flat&amp;logo=huggingface&amp;logoColor=white&amp;labelColor=1E232C" alt="Hugging Face: Valen Team"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-555555?style=flat&amp;labelColor=1E232C" alt="许可证：Apache 2.0"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10%2B-555555?style=flat&amp;logo=python&amp;logoColor=FFD43B&amp;labelColor=1E232C" alt="Python 3.10+"></a>
@@ -160,7 +160,7 @@ python -m jevalkit leaderboard "$JEVALKIT_DATA_ROOT/results" \
 VisualDecisionBench 的图像和视频视图属于同一个基准。Decision Index 的公开得分与私有评测部分分别报告。
 数据来源和评分细节见[各基准目录](jevalkit/datasets/)及[评分协议](docs/benchmarks_zh-CN.md)。
 
-可从 [🤗 JevalKit Datasets](https://huggingface.co/datasets/Valen-Team/JevalKit_Datasets) 下载已转换的 TSV，
+可从 [🤗 JevalKit Datasets](https://huggingface.co/datasets/Valen-Team/JevalKit_Datasets) 直接下载 10 份 TSV。另有 Decision Index 0.4.1 的 Text 和 Vision 两个视图，需按[使用指南](docs/quickstart_zh-CN.md)在本地生成，共 12 个视图。
 使用[矩阵配置示例](examples/decision-benchmarks.json)批量评测多个模型和基准。
 
 <a id="evaluation-results"></a>
@@ -233,4 +233,4 @@ JevalKit 采用 [Apache-2.0](LICENSE) 许可。感谢 [VLMEvalKit](https://githu
 
 ## 概率可靠性与自动处理
 
-离线复用逐题预测，拟合并保存温度参数，在独立验证集冻结自动处理阈值，再报告测试集的覆盖率与错误率。支持校准前后 NLL、Brier、ECE、可靠性曲线与失败计数；不改变现有官方评分。参见 [完整流程与缓存协议](docs/reliability.md)。无需下载模型即可拟合和复评。
+离线复用逐题预测，拟合并保存温度参数，在独立验证集冻结自动处理阈值，再报告测试集的覆盖率与错误率。支持校准前后 NLL、Brier、ECE、可靠性曲线与失败计数；不改变现有官方评分。参见 [完整流程与缓存协议](docs/reliability_zh-CN.md)。无需下载模型即可拟合和复评。

@@ -1,18 +1,23 @@
 # From calibrated probabilities to a review policy
 
+[简体中文](reliability_zh-CN.md)
+
 A useful report answers two different questions: does a stated probability agree with observed correctness, and how much work can be accepted at a tolerable error rate? Calibration alone does not establish that a model ranks its mistakes well. Temperature scaling can improve NLL while ECE or selective performance gets worse.
 
-The offline tools below need only Python's standard library. They never fetch weights, datasets or media. Existing benchmark/official scoring remains unchanged: the reliability report is a separate artifact, not a new leaderboard score.
+The offline tools use only Python’s standard library and read local results. Running the native model requires the dependencies and weights in the [quickstart](quickstart.md). Existing benchmark/official scoring remains unchanged: the reliability report is a separate artifact, not a new leaderboard score.
 
 ## Reuse a retained run
 
 First split by customer, conversation, media identity or other source entity, independently of training. If reusing an already evaluated public benchmark, disclose the study as retrospective and freeze the partition seed before examining results.
 
+Start with the full native JevBench run in the [quickstart](quickstart.md). Keep `JEVALKIT_DATA_ROOT` set and use the same local weights throughout. JevBench supplies `meta.group_id` for related tasks. Save the recipe with the run and update it if you change the protocol.
+
 ```bash
-jeval reliability-export output/Valen-Decision-1.5-0.8B/Banking77 \
-  --root /data/JevalKit --role unassigned \
-  --protocol recipe.json --group-namespace banking77-utterances-v1 \
-  --group-by normalized-state --output raw.json
+echo '{"benchmark":"JevBench","prompt":"original","grouping":"meta.group_id"}' > recipe.json
+jeval reliability-export "$JEVALKIT_DATA_ROOT/results/Valen-Decision-1.5-0.8B/JevBench" \
+  --root "$JEVALKIT_DATA_ROOT" --role unassigned \
+  --protocol recipe.json --group-namespace jevbench-v1 \
+  --group-by meta --output raw.json
 
 jeval reliability split raw.json --seed my-frozen-seed --output cache
 jeval reliability pipeline \
@@ -32,7 +37,7 @@ jeval reliability fit cache/calibration.json --output temperature.json
 jeval reliability select cache/policy.json --calibration temperature.json \
   --max-error 0.05 --min-accepted 30 --output policy.json
 jeval reliability report cache/test.json --calibration temperature.json \
-  --policy policy.json --output evidence
+  --policy policy.json --output single-policy
 ```
 
 Fitting minimizes mean NLL on valid calibration questions, with positive scalar temperature bounded to `[0.01,100]`; `--per-type` fits separate Choice/Score/Noul temperatures and refuses missing task temperatures at replay. The default is a single scalar per model. Failed questions are excluded from fitting probability metrics but retained in operational coverage and hard-label accuracy denominators.
@@ -52,16 +57,18 @@ ECE uses 15 equal-width bins of **maximum candidate probability**, not Valen/Jev
 
 ## Load fitted parameters in the native Valen adapter
 
+This full rerun demonstrates loading the fitted temperature. Use the held-out test split in `evidence/report.json` to measure its effect. The full rerun includes the fitting data.
+
 ```bash
-jeval run --model Valen-Decision-1.5-0.8B --data Banking77 --output calibrated-run \
-  --option revision=PINNED_REVISION \
+jeval run --model Valen-Decision-1.5-0.8B --data JevBench --output calibrated-run \
+  --option model="$JEVALKIT_DATA_ROOT/models/Valen-Decision-1.5-0.8B" \
   --option calibration=evidence/calibration.json \
   --option calibration_protocol=recipe.json
 ```
 
 The adapter verifies model, revision, backend, precision, recipe fingerprint and every bound artifact hash, and records the calibration fingerprint. Extra runtime file hashes are allowed; missing or changed bound files are rejected. Request-body temperature overrides are refused while calibration is active. Raw runs keep T=1 and existing behavior.
 
-A recipe JSON records the application/prompt/candidate/label/media/grouping versions. It is a declaration that must match the real inference setup, not an automatic semantic prompt-equivalence checker. Refit when these inputs or the deployment population change. Historical published BANKING77 parameters are not universal defaults for other tasks or backends.
+A recipe JSON records the application/prompt/candidate/label/media/grouping versions. It is a declaration that must match the real inference setup, not an automatic semantic prompt-equivalence checker. Refit when these inputs or the deployment population change. The [historical BANKING77 study](https://github.com/Valen-Team/Valen/tree/main/evaluation/reliability) uses retained runs. Fit a separate temperature for JevBench.
 
 ## Cache protocol v1
 
@@ -75,5 +82,5 @@ Source groups are hashed in saved artifacts; overlap checks reject leakage betwe
 After downloading a report, audit ECE, accuracy, NLL/Brier means and coverage arithmetic and regenerate figures without weights or private per-question caches. This checks internal consistency; authenticating model/data inputs still requires the original retained predictions and their hashes.
 
 ```bash
-jeval reliability audit report.json --output checked-figures
+jeval reliability audit evidence/report.json --output checked-figures
 ```
